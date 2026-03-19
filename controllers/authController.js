@@ -44,7 +44,9 @@ exports.login = async (req, res, next) => {
     // ✅ Step 2: CHECK VIEWER STATUS VIA INTERNAL API CALL
     let isViewer = false;
     try {
+      console.log(`[Auth Backend] Hitting Mongo Service: ${MONGO_SERVICE_URL}/check/${user.id}`);
       const viewerRes = await axios.get(`${MONGO_SERVICE_URL}/check/${user.id}`, { timeout: 2000 });
+      console.log(`[Auth Backend] Mongo Response:`, viewerRes.data);
       isViewer = viewerRes.data.isViewer;
     } catch (apiErr) {
       console.error("⚠️ Mongo Service unreachable or timed out. Falling back to SQL roles.", apiErr.message);

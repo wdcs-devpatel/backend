@@ -35,6 +35,7 @@ module.exports = async (req, res, next) => {
     // 🔥 Attach everything to req.user
     req.user = {
       id: user.id,
+      username: user.username,
       role: user.Role?.name,
       permissions
     };

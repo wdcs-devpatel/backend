@@ -13,6 +13,8 @@ const {
   searchTasks
 } = require("../controllers/taskController");
 
+const { createTimeLog } = require("../controllers/timeLogController");
+
 // ✅ Ensure all routes are authenticated
 router.use(auth);
 
@@ -44,5 +46,8 @@ router.patch("/:id/status", updateTaskStatus);
 
 // Delete: Requires 'delete_task' permission
 router.delete("/:id", requirePermission("delete_task"), deleteTask);
+
+// Time Log: Add work time log attached to task
+router.post("/:id/timelog", createTimeLog);
 
 module.exports = router;
