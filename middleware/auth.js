@@ -4,6 +4,20 @@ const { User, Role, Permission } = require("../models");
 
 module.exports = async (req, res, next) => {
   try {
+    /*
+    const authHeader = req.headers.authorization;
+    if (authHeader && authHeader.startsWith("Bearer ")) {
+      const token = authHeader.split(" ")[1];
+      try {
+        const decoded = jwt.verify(token, CONFIG.JWT_SECRET || "c99b21841b7d3f36a1a44105845d2b37fb543c362a2427001f58506809d445f8");
+        req.headers["x-user-id"] = decoded.id;
+        req.headers["x-user-role"] = decoded.role || "user";
+      } catch (err) {
+        return res.status(403).json({ message: "Invalid or expired token" });
+      }
+    }
+    */
+
     const headerUserId = req.headers["x-user-id"];
     const headerUserRole = req.headers["x-user-role"];
 
